@@ -1,16 +1,3 @@
----
-
-# 🤖 iNextLabs AI Chatbot Platform
-
-This repository contains **two core components**:
-
-1. **Chatbot Web Application (React Frontend)**
-2. **Chatbot Customer Simulator (Python Load & Security Testing Tool)**
-
-Both components communicate with a **FastAPI backend** using a shared concept: **`bot_id`-based session tracking**.
-
----
-
 ## 1️⃣ Chatbot App (React Frontend)
 
 ### Overview
@@ -255,20 +242,3 @@ Backend must accept:
 * Analytics & session tracking
 
 ---
-
-## License
-
-Internal / Private
-© iNextLabs
-
----
-
-If you want, I can also:
-
-* Add **setup diagrams**
-* Create **architecture visuals**
-* Split frontend/backend instructions
-* Write a **production deployment section**
-* Optimize this for **open-source publishing**
-
-Say which one.
