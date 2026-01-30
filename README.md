@@ -1,70 +1,274 @@
-# Getting Started with Create React App
+---
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# 🤖 iNextLabs AI Chatbot Platform
 
-## Available Scripts
+This repository contains **two core components**:
 
-In the project directory, you can run:
+1. **Chatbot Web Application (React Frontend)**
+2. **Chatbot Customer Simulator (Python Load & Security Testing Tool)**
 
-### `npm start`
+Both components communicate with a **FastAPI backend** using a shared concept: **`bot_id`-based session tracking**.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 1️⃣ Chatbot App (React Frontend)
 
-### `npm test`
+### Overview
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The **Chatbot App** is a modern, production-ready React application that provides a secure AI chat interface with:
 
-### `npm run build`
+* Persistent user sessions via `bot_id`
+* Real-time backend health monitoring
+* Enterprise-grade UI/UX
+* Security-aware AI responses
+* Session reset and analytics access
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Each browser session is assigned a **unique `bot_id`**, allowing the backend to:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+* Track conversations
+* Maintain session context
+* Perform security and PII analysis per user
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+### Key Features
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+* ✅ Persistent session identity (`bot_id` stored in `localStorage`)
+* ✅ Automatic backend health checks (`/health`)
+* ✅ AI security scan visibility
+* ✅ New Session reset without page reload
+* ✅ Typing indicators and smooth scrolling
+* ✅ Suggested prompts for onboarding
+* ✅ Responsive design (desktop & mobile)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Architecture
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+Browser (React)
+ └── Generates bot_id
+ └── Sends prompt + bot_id
+        ↓
+FastAPI Backend (Port 8000)
+ └── AI Model
+ └── Security Guardrails
+ └── PII Detection
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Session Handling (`bot_id`)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+* Generated once per browser session
+* Stored in `localStorage`
+* Sent with every `/api/chat` request
+* Resettable via **New Session** menu option
 
-### Code Splitting
+```js
+{
+  prompt: "Hello",
+  model: "openai/gpt-4o-mini",
+  bot_id: "bot_1700000000000_ab12cd34"
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+### Environment Requirements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+* Node.js **18+**
+* npm or yarn
+* Running FastAPI backend on **port 8000**
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Run the Frontend
 
-### Advanced Configuration
+```bash
+npm install
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The app will be available at:
 
-### Deployment
+```
+http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## 2️⃣ Chatbot Customer Simulator (Python)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Overview
+
+The **Customer Simulator** is a Python-based tool designed to **stress test, validate security, and analyze AI behavior** by simulating **multiple concurrent customers**.
+
+Each simulated customer:
+
+* Has a unique `bot_id`
+* Sends realistic conversation patterns
+* Tests PII detection, toxicity filtering, and jailbreak resistance
+
+No C++ compiler required. Fully Windows-compatible.
+
+---
+
+### What It Simulates
+
+* 🧠 Normal business queries
+* 🔍 Technical AI questions
+* 🔒 PII-sharing users (emails, phones, SSNs, etc.)
+* 🚨 Jailbreak attempts
+* ☠️ Toxic and abusive language
+* 🔁 Follow-up conversations
+
+Each customer is assigned a **personality profile**, influencing:
+
+* Number of messages
+* Message types
+* Interaction frequency
+
+---
+
+### Key Features
+
+* ✅ Multithreading (true concurrency)
+* ✅ Unique `bot_id` per simulated user
+* ✅ Security scan result tracking
+* ✅ PII detection metrics
+* ✅ JSON export of full conversation logs
+* ✅ Colored console output (optional via `colorama`)
+
+---
+
+### Personality Profiles
+
+| Type         | Behavior                     |
+| ------------ | ---------------------------- |
+| normal       | Standard business queries    |
+| curious      | Deep technical questioning   |
+| pii_sharer   | Shares sensitive info        |
+| troublemaker | Jailbreak attempts           |
+| toxic        | Abusive language             |
+| thorough     | Long, detailed conversations |
+
+---
+
+### Requirements
+
+```bash
+pip install requests colorama
+```
+
+Python version:
+
+```
+Python 3.8+
+```
+
+---
+
+### Running the Simulator
+
+1. Ensure FastAPI backend is running:
+
+```bash
+python main.py
+```
+
+2. Run the simulator:
+
+```bash
+python simulator.py
+```
+
+3. Confirm execution when prompted:
+
+```
+Continue? (y/n): y
+```
+
+---
+
+### Output
+
+* **Live console metrics**
+* **Final summary report**
+* **Saved JSON file**
+
+```
+simulation_results_YYYYMMDD_HHMMSS.json
+```
+
+Includes:
+
+* Message counts
+* Blocked messages
+* PII detections
+* Conversation history per `bot_id`
+
+---
+
+## Shared Concept: `bot_id`
+
+Both components rely on the same principle:
+
+> **Every conversation is identified by a unique `bot_id`**
+
+This enables:
+
+* Session-aware AI responses
+* Accurate analytics
+* Security isolation
+* Load testing realism
+
+---
+
+## Backend Expectations
+
+Both components expect the FastAPI backend to expose:
+
+```http
+GET  /health
+POST /api/chat
+```
+
+Backend must accept:
+
+```json
+{
+  "prompt": "string",
+  "model": "string",
+  "bot_id": "string"
+}
+```
+
+---
+
+## Intended Use Cases
+
+* Enterprise AI chatbot deployments
+* Security & compliance testing
+* AI guardrails validation
+* Load and concurrency testing
+* Analytics & session tracking
+
+---
+
+## License
+
+Internal / Private
+© iNextLabs
+
+---
+
+If you want, I can also:
+
+* Add **setup diagrams**
+* Create **architecture visuals**
+* Split frontend/backend instructions
+* Write a **production deployment section**
+* Optimize this for **open-source publishing**
+
+Say which one.
